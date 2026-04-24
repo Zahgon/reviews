@@ -44,52 +44,7 @@ def dashboard(provider: str) -> None:
         reviews dashboard --provider=github \n
         reviews dashboard --provider=gitlab \n
     """
-    console = Console()
-    style = "bold"
-
-    github_token_msg = (
-        "> a valid GITHUB_TOKEN should be provided as an environmental "  # nosec
-        "variable or a value within a settings.ini or .env file. Please see "
-        "the project [link=https://github.com/apoclyps/reviews]"
-        "README[/link] for more methods on providing configuration."
-        "\n"
-    )
-
-    if not GITHUB_TOKEN:
-        missing_github_token_msg = (
-            "\n[red]GITHUB_TOKEN[/] is required and has not been provided as "
-            "configuration needed to use Reviews. \n\n"
-            f"{github_token_msg}"
-        )
-        console.print(missing_github_token_msg, style=style)
-        return
-
-    provider = provider.lower()
-    if provider not in ["github", "gitlab"]:
-        invalid_providern_msg = (
-            "\n[red]--provider=[/] uses an unsupported value. "
-            "Please provider either `github` or `gitlab` as the provider value. \n\n"
-            f"{github_token_msg}"
-        )
-        console.print(invalid_providern_msg, style=style)
-        return
-
-    try:
-        click.echo(f"loading dashboard for {provider}...")
-
-        render(provider=provider)
-    except InvalidGithubToken:
-        invalid_github_token_msg = (
-            "\n[red]GITHUB_TOKEN[/] is required configuration and an invalid "
-            "token has been supplied to Reviews. \n\n"
-            f"{github_token_msg}"
-        )
-        console.print(
-            invalid_github_token_msg,
-            style=style,
-        )
-
-    return
+    pass
 
 
 def main() -> None:

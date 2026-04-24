@@ -89,4 +89,4 @@ class PullRequest:
 
     def render_diff(self) -> str:
         """Renders the additions and deletions using the Github convention of +/-"""
-        return f"[green]+{self.additions}[/green] [red]-{self.deletions}[/red]"
+        pass

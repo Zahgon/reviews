@@ -14,7 +14,7 @@ def get_label_colour_map() -> Dict[str, str]:
     """
 
     def _preproc(label_colour: str) -> List[str]:
-        return label_colour.lower().split(sep="/")
+        pass
 
     return {
         label: f"[{colour}]"
